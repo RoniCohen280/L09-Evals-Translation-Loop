@@ -1,0 +1,9 @@
+{
+  "checkpoint": 4,
+  "captured_utc": "20261219T130641281995Z",
+  "file": "04-translation-loop-20261219T130641281995Z.png",
+  "input_sha256": {
+    "runs/t1-loop.md": "84c70015a047d3f236ec902b92322a972d0f9d6e53ca02c4da042da2f8147d3c"
+  },
+  "png_sha256": "40174b451fa0914955a6dcd559f33a8f0fb16f3da93ba2dc4f29d6aeeca6a459"
+}

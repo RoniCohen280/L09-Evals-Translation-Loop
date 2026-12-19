@@ -1,0 +1,3 @@
+# Preserve exact bytes across checkouts for the experiment and screenshot hashes.
+* -text
+*.png binary

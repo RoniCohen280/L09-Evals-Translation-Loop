@@ -1,0 +1,9 @@
+{
+  "checkpoint": 6,
+  "captured_utc": "20261219T123210079342Z",
+  "file": "06-judge-selftest-20261219T123210079342Z.png",
+  "input_sha256": {
+    "results/selftest.txt": "6106ed69301e610684449c35ef31c54784aa92709e2983dae0fd19451d875bc3"
+  },
+  "png_sha256": "45b3cb585f62b71fc73b4c23edf5ea167f963f56b05cb8eaa6c2a15fe1c2e917"
+}

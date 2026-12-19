@@ -1,0 +1,10 @@
+{
+  "checkpoint": 10,
+  "captured_utc": "20261219T134540037101Z",
+  "file": "10-confusion-20261219T134540037101Z.png",
+  "input_sha256": {
+    "results/confusion.md": "a7f54ae95fce4bc19ea14f1242e60f186e03aa64946c991809acb597835bcb32",
+    "results/confusion.png": "45c1b9d45e6a5c64a5e0fa6e06a0cb7a29d1672754515ff61864d477768b5688"
+  },
+  "png_sha256": "e4da5dfb469c52aeb7537bd79fd2dd8caa767d639e4b3ec8375d71338538fd79"
+}

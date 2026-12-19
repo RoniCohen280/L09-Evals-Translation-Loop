@@ -1,0 +1,8 @@
+Model: sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2
+ORIG: Dr. Cohen did not approve the budget for 2025, because the report arrived late.
+R1: Dr. Cohen did not approve the 2025 budget because the report came late.
+R3: Dr. Kahn approved the budget for 2025, although the report arrived late.
+
+Pair          Levenshtein    Cosine    Cosine distance
+ORIG vs R1        0.7342    0.9838             0.0162
+ORIG vs R3        0.7595    0.6845             0.3155

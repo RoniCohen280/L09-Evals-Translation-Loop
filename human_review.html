@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'">
+<title>הערכת תרגומים | בדיקת משמעות</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f3f6f9;color:#172c43;font:18px/1.5 "Segoe UI",Arial,sans-serif}
+main{max-width:1280px;margin:auto;padding:clamp(18px,3vw,44px)}
+header,nav,.choice{display:flex;align-items:center;justify-content:space-between;gap:18px}
+header{color:#146962;font-weight:700}
+#counter{font:600 21px "Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+progress{display:block;width:100%;height:7px;border:0;margin:12px 0 22px;accent-color:#16726c}
+progress::-webkit-progress-bar{background:#dce6eb;border-radius:6px}
+progress::-webkit-progress-value{background:#16726c;border-radius:6px}
+h1{font-size:clamp(24px,2.4vw,34px);margin:0 0 18px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+article,#complete{background:white;border:1px solid #d9e2eb;border-radius:16px;padding:clamp(18px,2vw,30px);box-shadow:0 4px 16px #142b4406}
+h2{font-size:15px;letter-spacing:.06em;text-transform:uppercase;color:#176c66;margin:0;padding-bottom:12px;border-bottom:1px solid #e1e8ef}
+article p{white-space:pre-wrap;overflow-wrap:anywhere;font:clamp(17px,1.43vw,21px)/1.62 Georgia,serif;margin:15px 0 0}
+button{font:inherit;font-weight:600;cursor:pointer;border:1px solid #b7c8d8;background:white;color:#193853;border-radius:11px;padding:10px 18px}
+button:hover:enabled{filter:brightness(.93)}
+button:focus-visible{outline:3px solid #1979ae;outline-offset:4px}
+button:disabled{opacity:.42;cursor:default}
+.choice{margin:22px auto 16px}
+.choice button{flex:1;min-height:68px;background:#173c5e;color:white;font-size:clamp(19px,1.75vw,24px);border:2px solid transparent}
+.choice button[aria-pressed=true]{background:#126b62;box-shadow:0 0 0 3px #9adbd1}
+nav span{color:#51657b;font-size:16px;text-align:center}
+#complete{text-align:center;margin:32px 0;padding:54px 16px}
+#error{color:#932c29;font-weight:600}
+[hidden]{display:none!important}
+@media(max-width:680px){.pair{grid-template-columns:1fr}nav{flex-wrap:wrap}nav span{order:3;width:100%}.choice{gap:8px}.choice button{padding:10px}}
+</style>
+<main>
+  <header>הערכת תרגומים <span dir="ltr" id="counter" aria-live="polite"></span></header>
+  <progress max="10" value="0" aria-label="התקדמות"></progress>
+  <section id="case" hidden>
+    <h1>האם התרגום שומר על משמעות הטקסט המקורי?</h1>
+    <div class="pair" dir="ltr" lang="en">
+      <article><h2>Original English</h2><p id="original"></p></article>
+      <article><h2>Final translation</h2><p id="final"></p></article>
+    </div>
+    <div class="choice">
+      <button data-action="yes">המשמעות נשמרה</button>
+      <button data-action="no">המשמעות לא נשמרה</button>
+    </div>
+  </section>
+  <section id="complete" role="status" hidden>
+    <h1>ההערכה הושלמה</h1>
+    כל עשר התשובות נשמרו ונבדקו. אפשר לסגור את החלון או לחזור ולתקן תשובה.
+  </section>
+  <p id="error" role="alert" hidden></p>
+  <nav>
+    <button data-action="back">חזרה</button>
+    <span id="status" role="status"></span>
+    <button data-action="next">הבא</button>
+  </nav>
+</main>
+<script>
+const el = selector => document.querySelector(selector);
+let current, busy = false;
+async function showCase(index, command) {
+  if (busy) return;
+  busy = true;
+  const before = el('#status').textContent;
+  el('#error').hidden = true;
+  if (['yes','no'].includes(command)) el('#status').textContent = 'התשובה נשמרת…';
+  try {
+    const row = await window.worksheetAction(index, command);
+    current = row.index;
+    const done = current === 10;
+    el('#case').hidden = done;
+    el('#complete').hidden = !done;
+    el('#counter').textContent = Math.min(current + 1, 10) + '/10';
+    el('progress').value = Math.min(current + 1, 10);
+    for (const field of ['original','final']) el('#'+field).textContent = row[field] || '';
+    for (const button of document.querySelectorAll('.choice button'))
+      button.setAttribute('aria-pressed', String(button.dataset.action === row.answer));
+    el('[data-action=back]').disabled = current === 0;
+    el('[data-action=next]').disabled = !row.answer;
+    el('#status').textContent = done ? 'כל התשובות נשמרו' :
+      row.answer ? 'התשובה השמורה מסומנת. אפשר לשנות אותה.' :
+      ['yes','no'].includes(command) ? 'התשובה הקודמת נשמרה' : 'כל תשובה נשמרת אוטומטית';
+    document.activeElement.blur();
+    window.scrollTo(0,0);
+  } catch {
+    el('#status').textContent = before;
+    el('#error').hidden = false;
+    el('#error').textContent = 'לא ניתן לאמת את השמירה. סגרו את הקובץ בתוכנות אחרות ונסו שוב. אם הקובץ השתנה, פתחו מחדש את הממשק.';
+  } finally { busy = false; }
+}
+for (const button of document.querySelectorAll('button'))
+  button.onclick = event => { if (event.detail < 2) showCase(current, button.dataset.action); };
+</script>
+</html>

@@ -1,0 +1,9 @@
+{
+  "checkpoint": 11,
+  "captured_utc": "20261219T135512710805Z",
+  "file": "11-paired-ab-20261219T135512710805Z.png",
+  "input_sha256": {
+    "results/ab.md": "f5ef1e0a8ac1ba88e71363b3e2beb90257263430187648e1682fced6107ef4c5"
+  },
+  "png_sha256": "f810da7420e7ff121b6d16a899ce71deac8962291f4ca49c1f2195d1e1764f13"
+}

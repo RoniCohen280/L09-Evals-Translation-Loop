@@ -1,0 +1,9 @@
+{
+  "checkpoint": 9,
+  "captured_utc": "20261219T132627572669Z",
+  "file": "09-noise-A-20261219T132627572669Z.png",
+  "input_sha256": {
+    "results/noise-A.png": "21eae0d3646e4925f54321cb724f310ef2f6a949931baa4bf54abd57a81f83c8"
+  },
+  "png_sha256": "b2c48f4b9c90968acdf02f553355285e041d3cb536e799b17696b1dcf201f90f"
+}
